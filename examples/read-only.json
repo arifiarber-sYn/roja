@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "halted": false,
+  "default_stance": "deny",
+  "never": [
+    {"domain": "bank", "reason": "read-only profile"}
+  ],
+  "rules": [
+    {"id": "read-everything", "match": {"action": "read"}, "stance": "allow"},
+    {"id": "search-web", "match": {"domain": "web", "action": "search"}, "stance": "allow"}
+  ],
+  "taint": {"block_external_when_unverified": true}
+}

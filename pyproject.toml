@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roja"
+version = "0.1.0"
+description = "A single policy gate, audit ledger and taint check for agent tools"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Roja contributors" }]
+keywords = ["agent", "guardrail", "policy", "audit", "mcp"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+roja = "roja.cli:main"
+roja-mcp = "roja.mcp_server:main"
+
+[tool.setuptools]
+packages = ["roja"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

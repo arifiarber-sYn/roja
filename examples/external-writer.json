@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "halted": false,
+  "default_stance": "deny",
+  "never": [
+    {"domain": "bank", "reason": "this profile never touches money"}
+  ],
+  "rules": [
+    {"id": "read-any", "match": {"action": "read"}, "stance": "allow"},
+    {"id": "write-staging", "match": {"domain": "files", "action": "write", "account": "staging"}, "stance": "allow"},
+    {"id": "publish-ask", "match": {"domain": "web", "action": "publish"}, "stance": "ask"},
+    {"id": "email-send-ask", "match": {"domain": "email", "action": "send"}, "stance": "ask"}
+  ],
+  "taint": {"block_external_when_unverified": true}
+}

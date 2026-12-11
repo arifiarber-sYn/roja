@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "halted": false,
+  "default_stance": "ask",
+  "never": [
+    {"domain": "bank", "reason": "irreversible money movement"}
+  ],
+  "rules": [
+    {"id": "read-local", "match": {"domain": "files", "action": "read"}, "stance": "allow"},
+    {"id": "write-local", "match": {"domain": "files", "action": "write"}, "stance": "ask"},
+    {"id": "read-web", "match": {"domain": "web", "action": "read"}, "stance": "allow"},
+    {"id": "send-email", "match": {"domain": "email", "action": "send"}, "stance": "ask"},
+    {"id": "deny-shell", "match": {"domain": "shell", "action": "*"}, "stance": "deny"}
+  ],
+  "taint": {"block_external_when_unverified": true}
+}
