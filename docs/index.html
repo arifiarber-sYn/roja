@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roja — one policy gate for every agent tool</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#c9d1d9; --hi:#f0f6fc; --accent:#818cf8; --dim:#6e7681; --g:#3fb950; --y:#d29922; --r:#f85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
+  .wrap { max-width:900px; margin:0 auto; padding:56px 24px 96px; }
+  h1 { font-size:56px; margin:0 0 8px; color:var(--hi); letter-spacing:-1px; }
+  .tag { font-size:22px; color:var(--accent); margin-bottom:6px; }
+  .sub { color:var(--dim); margin-bottom:36px; }
+  h2 { color:var(--hi); font-size:26px; margin:44px 0 12px; }
+  video { width:100%; border:1px solid var(--line); border-radius:12px; background:#000; }
+  pre { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 20px; overflow-x:auto; font-size:14px; line-height:1.55; }
+  code { font-family:ui-monospace,"DejaVu Sans Mono",monospace; }
+  .g { color:var(--g); } .y { color:var(--y); } .r { color:var(--r); } .d { color:var(--dim); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .card b { color:var(--hi); display:block; margin-bottom:4px; }
+  a { color:var(--accent); }
+  footer { margin-top:56px; color:var(--dim); font-size:14px; border-top:1px solid var(--line); padding-top:20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Roja</h1>
+  <div class="tag">One policy gate in front of every tool an agent can call.</div>
+  <div class="sub">kill switch · declarative allow/ask/deny · taint · tamper-evident ledger · MCP server · Python standard library only</div>
+
+  <video controls poster="cover.png" preload="metadata">
+    <source src="roja-demo.mp4" type="video/mp4">
+  </video>
+
+  <h2>Why</h2>
+  <p>An agent's instructions live in a prompt. The model can be talked out of them, and the code that actually runs a tool never sees them at all. When an agent can send email, write files, publish pages or move money, the decision <em>may this action happen, and who said so?</em> has to live outside the model — in code the model cannot rewrite, applied to every call, with a log that survives the session.</p>
+
+  <h2>One decision, fail-closed order</h2>
+  <pre><code>1. policy <span class="y">halted</span>  → deny        <span class="d"># kill switch wins over everything</span>
+2. <span class="r">never</span>-list match → deny   <span class="d"># irreversible actions</span>
+3. first matching rule → its stance  <span class="d"># allow | ask | deny</span>
+4. default stance      → <span class="y">ask</span>       <span class="d"># requires human approval</span></code></pre>
+
+  <h2>Try it — no install needed</h2>
+  <pre><code><span class="d">$</span> git clone https://github.com/arifiarber-sYn/roja &amp;&amp; cd roja
+<span class="d">$</span> python3 -m roja.cli check --policy examples/dev-agent.json --domain files --action read --json
+<span class="g">{"allow": true, "stance": "allow", "rule_id": "read-local"}</span>
+<span class="d">$</span> python3 -m roja.cli check --policy examples/dev-agent.json --domain bank --action transfer --json
+<span class="r">{"allow": false, "stance": "deny", "reason": "never: irreversible money movement"}</span>
+<span class="d">$</span> python3 -m roja.cli halt --policy examples/dev-agent.json --reason "incident 42"
+<span class="d">$</span> python3 -m roja.cli verify --ledger ledger.jsonl
+<span class="g">ledger ok: ledger.jsonl</span></code></pre>
+
+  <h2>What is in the box</h2>
+  <div class="grid">
+    <div class="card"><b>CLI</b>check · audit · halt · resume · verify · policy-lint</div>
+    <div class="card"><b>Ledger</b>JSONL hash chain; verify reports the exact record that was edited</div>
+    <div class="card"><b>MCP server</b>policy_check · audit_append · ledger_verify · halt over stdio</div>
+    <div class="card"><b>Taint</b>mark external content; block outbound actions until verified</div>
+    <div class="card"><b>Policy</b>JSON schema + three worked examples</div>
+    <div class="card"><b>Tests</b>74 pytest tests across policy, engine, ledger, taint, CLI, MCP</div>
+  </div>
+
+  <h2>Repository</h2>
+  <p><a href="https://github.com/arifiarber-sYn/roja">github.com/arifiarber-sYn/roja</a> — MIT, standard library only, no network, no database, no daemon.</p>
+
+  <footer>
+    Agent Stack 48 — Tools &amp; Toolkits for AI Agents. The idea comes from a guardrail running in a real production agent; the hackathon work is the extraction, the policy engine, the ledger and the MCP surface.
+  </footer>
+</div>
+</body>
+</html>
