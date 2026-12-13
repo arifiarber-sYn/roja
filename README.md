@@ -12,6 +12,12 @@ any tool host.
 It is deliberately boring: standard library only, no network, no database, no
 daemon.
 
+## Demo
+
+- This project was built for **Agent Stack 48 — Tools & Toolkits for AI Agents**.
+- Short walkthrough (1 min 50 s, captioned): [`docs/roja-demo.mp4`](docs/roja-demo.mp4)
+- Project page: [`docs/index.html`](docs/index.html) · slides: [`docs/roja-slides.pdf`](docs/roja-slides.pdf)
+
 ## The problem
 
 Agent instructions live in a prompt. Prompts are not a control: the model can
